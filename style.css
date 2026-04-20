@@ -1,0 +1,997 @@
+/* ==========================================================================
+   OCEANIC OS // ZENITH XII - MASTER STYLESHEET
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. VARIABLES & THEME CONFIGURATION
+   -------------------------------------------------------------------------- */
+:root {
+  /* --- Color Palette --- */
+  --bg-deep:        #05070a;
+  --bg-glass:       rgba(10, 15, 20, 0.90);
+
+  --cyan-100:       #00f3ff;
+  --cyan-500:       rgba(0, 243, 255, 0.5);
+  --cyan-900:       rgba(0, 243, 255, 0.05);
+
+  --blue-accent:    #0088ff;
+  --alert-red:      #ff3333;
+  --success-green:  #00ff44;
+
+  --text-bright:    #e0f7ff;
+  --text-dim:       #7a9eb1;
+
+  /* --- Typography --- */
+  --font-ui:        'Rajdhani', sans-serif;
+  --font-data:      'Share Tech Mono', monospace;
+
+  /* --- Visual Effects --- */
+  --glow-strong:    0 0 15px var(--cyan-500);
+  --glow-soft:      0 0 10px var(--cyan-900);
+  --border-glass:   1px solid rgba(0, 243, 255, 0.2);
+}
+
+
+/* --------------------------------------------------------------------------
+   2. GLOBAL RESET & CORE VISUALS
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  user-select: none;
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-bright);
+  font-family: var(--font-ui);
+  height: 100vh;
+  overflow: hidden;
+  
+  /* Subtle CRT Flicker Effect */
+  animation: crtFlicker 0.15s infinite;
+}
+
+/* Custom "Holographic" Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cyan-500);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyan-100);
+  box-shadow: 0 0 10px var(--cyan-100);
+}
+
+
+/* --------------------------------------------------------------------------
+   3. FX LAYERS (BACKGROUND ANIMATIONS)
+   -------------------------------------------------------------------------- */
+.fx-particles {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  opacity: 0.6;
+}
+
+.fx-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  
+  /* 3D Floor Effect */
+  perspective: 1000px;
+  transform: perspective(500px) rotateX(2deg) scale(1.1);
+}
+
+.fx-scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+  background-size: 100% 3px;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+.fx-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  background: radial-gradient(circle, transparent 60%, #000 130%);
+  pointer-events: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. MAIN LAYOUT STRUCTURE
+   -------------------------------------------------------------------------- */
+.app-frame {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 15px;
+  gap: 15px;
+  position: relative;
+  z-index: 10;
+}
+
+.main-interface {
+  display: flex;
+  gap: 15px;
+  flex: 1;
+  overflow: hidden;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. HEADER SECTION (TOP DECK)
+   -------------------------------------------------------------------------- */
+.top-deck {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-glass);
+  border-bottom: 1px solid var(--cyan-500);
+  padding: 0 25px;
+  height: 70px;
+  backdrop-filter: blur(15px);
+  
+  /* Cut Corner Effect */
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 98% 100%, 0 100%);
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 2rem;
+  color: var(--cyan-100);
+}
+
+.logo-icon i {
+  animation: spin 20s linear infinite;
+  filter: drop-shadow(0 0 5px var(--cyan-100));
+}
+
+.logo-text h1 {
+  margin: 0;
+  line-height: 0.8;
+  letter-spacing: 4px;
+  font-weight: 800;
+}
+
+.logo-text small {
+  font-family: var(--font-data);
+  font-size: 0.65rem;
+  color: var(--blue-accent);
+  letter-spacing: 6px;
+  display: block;
+  margin-top: 5px;
+}
+
+.sys-readout {
+  display: flex;
+  gap: 20px;
+  font-family: var(--font-data);
+  font-size: 0.8rem;
+  align-items: center;
+  color: var(--text-dim);
+}
+
+.status-live {
+  color: var(--success-green);
+  text-shadow: 0 0 8px var(--success-green);
+  margin-right: 10px;
+  animation: pulse 2s infinite;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. SIDEBAR & PANELS
+   -------------------------------------------------------------------------- */
+.sidebar-left {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.sidebar-right {
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+}
+
+.glass-panel {
+  background: var(--bg-glass);
+  border: var(--border-glass);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+/* Corner Decorations */
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--cyan-100);
+  border-left: 2px solid var(--cyan-100);
+}
+
+.glass-panel::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid var(--cyan-100);
+  border-right: 2px solid var(--cyan-100);
+}
+
+.section-title {
+  color: var(--blue-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  border-bottom: 1px solid rgba(0, 136, 255, 0.2);
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+}
+
+
+/* --------------------------------------------------------------------------
+   7. INPUTS, BUTTONS & LISTS
+   -------------------------------------------------------------------------- */
+.search-bar {
+  display: flex;
+  border: 1px solid var(--cyan-500);
+  background: rgba(0, 0, 0, 0.6);
+  margin-bottom: 15px;
+  transition: 0.3s;
+}
+
+.search-bar:focus-within {
+  box-shadow: var(--glow-strong);
+  border-color: var(--cyan-100);
+}
+
+.search-bar input {
+  background: transparent;
+  border: none;
+  color: var(--cyan-100);
+  padding: 12px;
+  flex: 1;
+  font-family: var(--font-data);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.search-bar button {
+  background: var(--cyan-900);
+  border: none;
+  border-left: 1px solid var(--cyan-500);
+  width: 50px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--cyan-100);
+}
+
+.search-bar button:hover {
+  background: var(--cyan-100);
+  color: #000;
+}
+
+select {
+  width: 100%;
+  background: #000;
+  border: 1px solid var(--text-dim);
+  color: var(--text-bright);
+  padding: 10px;
+  font-family: var(--font-data);
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.action-btn {
+  width: 100%;
+  padding: 15px;
+  background: rgba(0, 243, 255, 0.05);
+  border: 1px solid var(--cyan-500);
+  color: var(--cyan-100);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.2s;
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.action-btn:hover {
+  background: var(--cyan-100);
+  color: #000;
+  box-shadow: var(--glow-strong);
+}
+
+.action-btn:active {
+  transform: scale(0.98);
+}
+
+#historyList {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 5px;
+  margin-top: 10px;
+}
+
+#historyList li {
+  padding: 10px 5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text-dim);
+  cursor: pointer;
+  font-family: var(--font-data);
+  font-size: 0.8rem;
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#historyList li:hover {
+  color: var(--cyan-100);
+  padding-left: 10px;
+  background: linear-gradient(90deg, rgba(0, 243, 255, 0.1), transparent);
+}
+
+#historyList li::before {
+  content: '>';
+  opacity: 0;
+  color: var(--cyan-100);
+}
+
+#historyList li:hover::before {
+  opacity: 1;
+}
+
+.terminal-log {
+  font-family: var(--font-data);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column-reverse;
+  flex: 1;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 10px;
+}
+
+
+/* --------------------------------------------------------------------------
+   8. MAIN VIEWPORT & TAB SYSTEM
+   -------------------------------------------------------------------------- */
+.viewport {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--cyan-500);
+}
+
+.dossier-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+.info-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 243, 255, 0.05);
+  border-bottom: 1px solid var(--cyan-500);
+  padding: 0 25px;
+  height: 70px;
+}
+
+.header-group h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 0 15px var(--cyan-100);
+}
+
+.sub-header-line {
+  font-family: var(--font-data);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-top: 5px;
+}
+
+.sub-header-line span {
+  margin-right: 15px;
+}
+
+.tag {
+  font-family: var(--font-data);
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border: 1px solid var(--text-dim);
+  color: var(--text-dim);
+}
+
+
+/* --- TABS NAVIGATION --- */
+.tab-navigation {
+  display: flex;
+  gap: 5px;
+  background: rgba(0, 0, 0, 0.5);
+  border-bottom: 1px solid var(--cyan-500);
+  padding: 0 10px;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  padding: 12px 20px;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: 0.2s;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px);
+}
+
+.tab-btn:hover {
+  color: var(--cyan-100);
+  background: rgba(0, 243, 255, 0.05);
+}
+
+.tab-btn.active {
+  background: var(--cyan-500);
+  color: #000;
+  box-shadow: 0 -2px 10px rgba(0, 243, 255, 0.2);
+}
+
+.tab-content-wrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tab-pane {
+  display: none;
+  height: 100%;
+  flex-direction: column;
+  animation: tabFade 0.3s ease-out;
+  padding: 20px;
+}
+
+.tab-pane.active {
+  display: flex;
+}
+
+@keyframes tabFade {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* --------------------------------------------------------------------------
+   9. TAB CONTENT: VISUALS, SPECS & ARCHIVE
+   -------------------------------------------------------------------------- */
+
+/* --- Tab 1: Visuals --- */
+.media-layout-full {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 15px;
+}
+
+.main-image-box {
+  flex: 1;
+  border: 1px solid var(--cyan-500);
+  background: #000;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+#mainImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+}
+
+/* Gallery Strip */
+.gallery-wrapper {
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+.gal-label {
+  font-size: 0.75rem;
+  color: var(--blue-accent);
+  font-weight: bold;
+  margin-bottom: 5px;
+  font-family: var(--font-data);
+}
+
+.gallery-scroll {
+  flex: 1;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 5px;
+  white-space: nowrap;
+}
+
+.gal-thumb {
+  height: 100%;
+  width: auto;
+  border: 1px solid var(--text-dim);
+  cursor: pointer;
+  object-fit: cover;
+  opacity: 0.7;
+  transition: 0.2s;
+}
+
+.gal-thumb:hover {
+  opacity: 1;
+  border-color: var(--cyan-100);
+  transform: scale(1.05);
+}
+
+
+/* --- Tab 2: Specs (Fixed for Dual Metric/Imperial) --- */
+.specs-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.specs-grid-large {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.spec-card {
+  background: rgba(0, 243, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  min-height: 100px;
+}
+
+.spec-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--cyan-500);
+}
+
+.spec-card label {
+  font-family: var(--font-data);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.spec-card span {
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: var(--cyan-100);
+  font-weight: 600;
+  
+  /* KEY CHANGE: Handles multi-line text (Metric + Imperial) gracefully */
+  white-space: pre-line; 
+  word-break: break-word;
+}
+
+.spec-bar {
+  height: 2px;
+  width: 100%;
+  background: #111;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.spec-bar div {
+  height: 100%;
+  background: var(--cyan-500);
+  box-shadow: 0 0 5px var(--cyan-500);
+}
+
+
+/* --- Tab 3: Intel Archive --- */
+.intel-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 0;
+  position: relative;
+}
+
+.text-area {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--border-glass);
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  
+  /* Subtle Grid Background for Text Area */
+  background-image:
+    linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.intel-header {
+  position: sticky;
+  top: 0;
+  background: rgba(5, 7, 10, 0.95);
+  border-bottom: 1px solid var(--cyan-500);
+  padding: 15px 20px;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(5px);
+}
+
+.intel-header span {
+  font-family: var(--font-data);
+  color: var(--cyan-100);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+}
+
+.log-entry {
+  padding: 20px;
+  border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+  position: relative;
+  transition: background 0.2s;
+}
+
+.log-entry:hover {
+  background: rgba(0, 243, 255, 0.02);
+}
+
+.log-meta {
+  display: flex;
+  gap: 15px;
+  font-family: var(--font-data);
+  font-size: 0.65rem;
+  color: var(--blue-accent);
+  margin-bottom: 8px;
+  opacity: 0.8;
+}
+
+.log-id::before {
+  content: 'ID: ';
+  opacity: 0.5;
+}
+
+.log-time::before {
+  content: 'T-MINUS: ';
+  opacity: 0.5;
+}
+
+.log-content {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #ccc;
+  text-align: justify;
+  border-left: 2px solid var(--text-dim);
+  padding-left: 15px;
+  transition: 0.3s;
+}
+
+.log-entry:hover .log-content {
+  border-left-color: var(--cyan-100);
+  color: #fff;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.intel-actions {
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.8);
+  border-top: 1px solid var(--border-glass);
+  display: flex;
+  gap: 10px;
+}
+
+
+/* --- TAB 4: COMMS (REDESIGNED TO MATCH HTML) --- */
+.comms-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 20px;
+    padding: 10px;
+}
+
+/* Large Output Screen */
+.comms-display {
+    flex: 1;
+    background: #020202;
+    border: 1px solid var(--cyan-500);
+    box-shadow: inset 0 0 30px rgba(0, 255, 68, 0.1);
+    
+    color: var(--success-green);
+    font-family: var(--font-data);
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-shadow: 0 0 15px var(--success-green);
+    
+    overflow-y: auto;
+    overflow-wrap: break-word;
+    border-radius: 4px;
+    position: relative;
+}
+
+/* Scanline for the comms screen */
+.comms-display::after {
+    content: "NO SIGNAL"; /* Default text if empty */
+    position: absolute;
+    color: rgba(0, 255, 68, 0.1);
+    font-size: 5rem;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.comms-display:empty::after {
+    opacity: 0.2;
+}
+
+.comms-input-area {
+    display: flex;
+    gap: 10px;
+    height: 60px;
+}
+
+.comms-input-area input {
+    flex: 1;
+    background: rgba(0, 20, 20, 0.8);
+    border: 1px solid var(--text-dim);
+    border-left: 4px solid var(--cyan-500);
+    color: var(--cyan-100);
+    font-family: var(--font-data);
+    font-size: 1.2rem;
+    padding: 0 20px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.comms-input-area input:focus {
+    border-color: var(--cyan-100);
+    box-shadow: 0 0 15px var(--cyan-900);
+    background: rgba(0, 40, 40, 0.9);
+}
+
+.comms-input-area input::placeholder {
+    color: rgba(0, 243, 255, 0.3);
+}
+
+
+/* --------------------------------------------------------------------------
+   10. HUD OVERLAY (TARGETING & SCANNERS)
+   -------------------------------------------------------------------------- */
+.hud-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.scan-line {
+  width: 100%;
+  height: 4px;
+  background: var(--cyan-100);
+  box-shadow: 0 0 15px var(--cyan-100);
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: scanDown 2.5s ease-in-out infinite;
+  opacity: 0.8;
+}
+
+.reticle {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border: 1px solid var(--cyan-100);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--cyan-500);
+  transform: translate(-50%, -50%);
+}
+
+.hud-label {
+  position: absolute;
+  font-family: var(--font-data);
+  text-transform: uppercase;
+  border: 1px solid var(--cyan-100);
+  background: rgba(0, 0, 0, 0.8);
+  color: var(--cyan-100);
+  padding: 2px 5px;
+  font-size: 10px;
+}
+
+
+/* --------------------------------------------------------------------------
+   11. UTILITIES (LOADERS & MODALS)
+   -------------------------------------------------------------------------- */
+#loader {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  z-index: 500;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.hex-spinner {
+  width: 80px;
+  height: 80px;
+  border: 2px solid #333;
+  border-top: 2px solid var(--cyan-100);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  box-shadow: 0 0 20px var(--cyan-500);
+}
+
+.map-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.9);
+}
+
+.map-inner {
+  width: 90vw;
+  height: 90vh;
+  background: #000;
+  border: 1px solid var(--cyan-100);
+  display: flex;
+  flex-direction: column;
+}
+
+.map-bar {
+  padding: 10px;
+  background: var(--cyan-900);
+  display: flex;
+  justify-content: space-between;
+}
+
+.map-frame-wrapper {
+  flex: 1;
+}
+
+iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  filter: invert(1) hue-rotate(180deg);
+}
+
+.standby-display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+
+/* --------------------------------------------------------------------------
+   12. ANIMATIONS & RESPONSIVE RULES
+   -------------------------------------------------------------------------- */
+@keyframes scanDown {
+  0% { top: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes softPulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 243, 255, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(0, 243, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 243, 255, 0); }
+}
+
+@keyframes crtFlicker {
+  0% { opacity: 0.97; }
+  50% { opacity: 1; }
+  100% { opacity: 0.98; }
+}
+
+@media (max-width: 1000px) {
+  .main-interface {
+    flex-direction: column;
+  }
+  
+  .sidebar-left,
+  .sidebar-right {
+    width: 100%;
+    display: none; /* Simplified mobile view */
+  }
+}

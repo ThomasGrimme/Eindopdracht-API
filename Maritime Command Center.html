@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCEANIC.OS // ZENITH XII</title>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+    <div id="particles" class="fx-particles"></div>
+    <div class="fx-grid"></div>
+    <div class="fx-scanlines"></div>
+    <div class="fx-vignette"></div>
+
+    
+
+    <div class="app-frame">
+        
+        <header class="top-deck">
+            <div class="brand-group">
+                <div class="logo-icon"><i class="fas fa-water"></i></div>
+                <div class="logo-text">
+                    <h1>OCEANIC<span class="highlight">OS</span></h1>
+                    <small>ZENITH XII // COMMAND CORE</small>
+                </div>
+            </div>
+            <div class="sys-readout">
+                <div class="sys-item">
+                    <span class="status-live">● UPLINK ESTABLISHED</span>
+                </div>
+                <div class="sys-item">
+                    <label>SYS.TIME</label>
+                    <span id="sysClock" class="mono-font">00:00:00 Z</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-interface">
+            
+            <aside class="sidebar-left">
+                <div class="glass-panel hover-glow">
+                    <div class="section-title"><i class="fas fa-crosshairs"></i> TARGET LOCK</div>
+                    <div class="search-bar">
+                        <input type="text" id="shipInput" placeholder="ENTER DESIGNATION..." autocomplete="off">
+                        <button id="searchBtn"><i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+
+                <div class="glass-panel hover-glow">
+                    <div class="section-title"><i class="fas fa-server"></i> FLEET ARCHIVE</div>
+                    <select id="catSelect">
+                        <option value="random">🎲 RANDOM ACCESS</option>
+                        <option value="Category:Ocean_liners">🚢 OCEAN LINERS</option>
+                        <option value="Category:Cruise_ships">🥂 CRUISE SHIPS</option>
+                        <option value="Category:Battleships">⚔️ BATTLESHIPS</option>
+                        <option value="Category:Aircraft_carriers">✈️ CARRIERS</option>
+                        <option value="Category:Submarines">⚓ SUBMARINES</option>
+                        <option value="Category:Shipwrecks">💀 WRECKS</option>
+                        <option value="Category:Container_ships">📦 CARGO</option>
+                    </select>
+                    
+                    <button id="shuffleBtn" class="action-btn">
+                        INITIATE RANDOM SCAN
+                    </button>
+                </div>
+
+                <div class="glass-panel flex-grow hover-glow">
+                    <div class="section-title"><i class="fas fa-history"></i> SEARCH LOG</div>
+                    <ul id="historyList"></ul>
+                </div>
+            </aside>
+
+            <main class="viewport">
+                
+                <div id="loader">
+                    <div class="hex-spinner"></div>
+                    <div class="loading-text">DECRYPTING SECURE DATA...</div>
+                </div>
+
+                <div id="standby" class="standby-display">
+                    <i class="fas fa-globe-americas" style="font-size: 5rem; color: var(--cyan-500); opacity: 0.5;"></i>
+                    <h1>AWAITING TARGET</h1>
+                    <p>SELECT VECTOR TO INITIALIZE</p>
+                </div>
+
+                <div id="dossier" class="dossier-layout" style="display:none;">
+                    
+                    <div class="info-strip">
+                        <h1 id="shipName">UNKNOWN VESSEL</h1>
+                        <div class="strip-data">
+                            <span class="tag tag-status" id="sysStatus">STATUS: PENDING</span>
+                        </div>
+                    </div>
+
+                    <div class="tab-navigation">
+                        <button class="tab-btn active" onclick="switchTab('visuals')"><i class="fas fa-eye"></i> VISUALS</button>
+                        <button class="tab-btn" onclick="switchTab('specs')"><i class="fas fa-microchip"></i> SPECS</button>
+                        <button class="tab-btn" onclick="switchTab('intel')"><i class="fas fa-file-alt"></i> INTEL</button>
+                        <button class="tab-btn" onclick="switchTab('comms')"><i class="fas fa-broadcast-tower"></i> COMMS</button>
+                    </div>
+
+                    <div class="tab-content-wrapper">
+
+                        <div id="tab-visuals" class="tab-pane active">
+                            <div class="media-layout-full">
+                                <div id="imageContainer" class="main-image-box">
+                                    <img id="mainImg" src="" alt="Main Visual">
+                                </div>
+                                <div class="gallery-wrapper">
+                                    <div class="gal-label">SURVEILLANCE ASSETS</div>
+                                    <div id="galleryStrip" class="gallery-scroll"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="tab-specs" class="tab-pane">
+                            <div class="specs-container">
+                                <div class="specs-grid-large">
+                                    <div class="spec-card"> <label>LENGTH</label><span id="valLen">--</span> <div class="spec-bar"><div style="width:80%"></div></div> </div>
+                                    <div class="spec-card"> <label>BEAM</label><span id="valBeam">--</span> <div class="spec-bar"><div style="width:40%"></div></div> </div>
+                                    <div class="spec-card"> <label>DRAFT</label><span id="valDraft">--</span> <div class="spec-bar"><div style="width:20%"></div></div> </div>
+                                    <div class="spec-card"> <label>SPEED</label><span id="valSpeed">--</span> <div class="spec-bar"><div style="width:65%"></div></div> </div>
+                                    <div class="spec-card"> <label>BUILDER</label><span id="valBuilder">--</span> </div>
+                                    <div class="spec-card"> <label>PROPULSION</label><span id="valPower">--</span> </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="tab-intel" class="tab-pane">
+                            <div class="intel-layout">
+                                <div id="shipExtract" class="text-area"></div>
+                                <div class="intel-actions">
+                                    <button onclick="window.openWiki()" class="action-btn">SOURCE</button>
+                                    <button onclick="decryptIntel()" class="action-btn pulse-btn">DECRYPT STREAM</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="tab-comms" class="tab-pane">
+                            <div class="comms-panel">
+                                <div class="comms-display" id="morseDisplay">WAITING FOR INPUT...</div>
+                                <div class="comms-input-area">
+                                    <input type="text" id="morseInput" placeholder="TYPE MESSAGE TO ENCODE...">
+                                    <button class="action-btn" onclick="encodeMorse()">TRANSMIT</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </main>
+
+            <aside class="sidebar-right glass-panel">
+                <div class="section-title">TERMINAL</div>
+                <div id="commsLog" class="terminal-log"></div>
+            </aside>
+
+        </div>
+    </div>
+
+    <div id="mapOverlay" class="map-modal" style="display:none;">
+        <div class="map-inner">
+            <div class="map-bar">
+                <span class="map-title"><i class="fas fa-globe"></i> GLOBAL AIS TRACKING</span>
+                <button onclick="window.openMap()" class="close-btn">TERMINATE LINK</button>
+            </div>
+            <div class="map-frame-wrapper">
+                <iframe id="mapFrame" src=""></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
